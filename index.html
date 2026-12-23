@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Vibeo — Live Video Chat</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Side Rail -->
+    <aside class="side-rail" aria-label="Primary navigation">
+      <div class="brand-lockup" data-nav="discover">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <defs>
+              <linearGradient id="vg" x1="0" y1="0" x2="32" y2="32">
+                <stop offset="0%" stop-color="#7B3FE4" />
+                <stop offset="60%" stop-color="#E03E9B" />
+                <stop offset="100%" stop-color="#FF6B6B" />
+              </linearGradient>
+            </defs>
+            <rect width="32" height="32" rx="10" fill="url(#vg)" />
+            <path d="M9.5 11.5L16 22.5L22.5 11.5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="22.5" cy="9.5" r="2.2" fill="#FFE066" />
+          </svg>
+        </span>
+        <div>
+          <span class="brand-name">Vibeo</span>
+          <span class="brand-sub">Live Chat</span>
+        </div>
+      </div>
+
+      <nav class="rail-nav">
+        <button class="nav-btn active" data-nav="discover" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+          <span>Discover</span>
+        </button>
+        <button class="nav-btn" data-nav="party" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2l2.4 5.3L20 8l-4.2 3.8 1.2 5.7L12 14.7 7 17.5l1.2-5.7L4 8l5.6-.7z"/></svg>
+          <span>Party</span>
+        </button>
+        <button class="nav-btn nav-btn-match" data-nav="match" type="button">
+          <span class="match-nav-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="3"/></svg>
+          </span>
+          <span>Match</span>
+        </button>
+        <button class="nav-btn" data-nav="messages" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>Messages</span>
+          <span class="unread-badge" id="railUnreadBadge" hidden>0</span>
+        </button>
+        <button class="nav-btn" data-nav="profile" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <span>Profile</span>
+        </button>
+      </nav>
+
+      <div class="rail-footer">
+        <button class="card-chip rail-card-chip" data-action="open-tasks" type="button">
+          <span>🎫 <strong id="railCards">3</strong> <span id="railCardsLabel">Free Cards</span></span>
+          <span class="task-dot" id="railTaskDot" hidden></span>
+        </button>
+        <button class="wallet-chip rail-wallet" data-action="open-recharge" type="button">
+          <span>💎 <span id="railDiamonds">1,200</span></span>
+          <span class="wallet-plus">+</span>
+        </button>
+        <button class="secondary-btn" style="width:100%" data-action="open-signup" type="button">
+          Switch / Sign Up
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Scrollable Viewport -->
+    <div class="main-column">
+      <header class="topbar" id="topbar">
+        <div class="topbar-brand mobile-only" data-nav="discover">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <defs>
+                <linearGradient id="vg2" x1="0" y1="0" x2="32" y2="32">
+                  <stop offset="0%" stop-color="#7B3FE4" />
+                  <stop offset="60%" stop-color="#E03E9B" />
+                  <stop offset="100%" stop-color="#FF6B6B" />
+                </linearGradient>
+              </defs>
+              <rect width="32" height="32" rx="10" fill="url(#vg2)" />
+              <path d="M9.5 11.5L16 22.5L22.5 11.5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="brand-name">Vibeo</span>
+        </div>
+        <h1 class="topbar-title desktop-only" id="topbarTitle">Discover</h1>
+
+        <div class="topbar-actions">
+          <div class="search-pill desktop-only">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="search" id="globalSearch" placeholder="Search hosts, languages…" aria-label="Search hosts" />
+          </div>
+          <button class="card-chip" data-action="open-tasks" type="button" title="Free 60s Call Cards & Daily Tasks" aria-label="Daily Tasks and Free Call Cards">
+            <span>🎫</span>
+            <strong id="topCards">3</strong>
+            <span class="task-dot" id="topTaskDot" hidden></span>
+          </button>
+          <button class="wallet-chip" data-action="open-recharge" type="button" aria-label="Open Diamond Wallet">
+            <span class="gem">💎</span>
+            <span id="topDiamonds">1,200</span>
+            <span class="wallet-plus">+</span>
+          </button>
+          <button class="icon-chip" id="toggleThemeTop" type="button" title="Toggle theme" aria-label="Toggle light or dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="view-container">
+        <section class="app-view active" id="view-discover" aria-label="Discover live hosts"></section>
+        <section class="app-view" id="view-party" aria-label="Party rooms"></section>
+        <section class="app-view" id="view-match" aria-label="Random video match"></section>
+        <section class="app-view" id="view-messages" aria-label="Messages and calls"></section>
+        <section class="app-view" id="view-profile" aria-label="Profile, wallet, and host center"></section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="bottom-nav mobile-only" aria-label="Bottom navigation">
+      <button class="bnav-btn active" data-nav="discover" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="bnav-btn" data-nav="party" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2l2.4 5.3L20 8l-4.2 3.8 1.2 5.7L12 14.7 7 17.5l1.2-5.7L4 8l5.6-.7z"/></svg>
+        <span>Party</span>
+      </button>
+      <button class="bnav-btn bnav-center" data-nav="match" type="button" aria-label="Start Random Match">
+        <span class="bnav-fab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="3"/></svg>
+        </span>
+        <span>Match</span>
+      </button>
+      <button class="bnav-btn" data-nav="messages" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>Chat</span>
+        <span class="unread-badge" id="bottomUnreadBadge" hidden>0</span>
+      </button>
+      <button class="bnav-btn" data-nav="profile" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>Me</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="overlayRoot" class="overlay-root" aria-live="polite"></div>
+  <div id="modalRoot" class="modal-root"></div>
+  <div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
